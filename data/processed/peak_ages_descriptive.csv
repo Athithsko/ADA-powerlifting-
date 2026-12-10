@@ -1,0 +1,9 @@
+Sex,Testing,peak_age,median_at_peak,n_at_peak,measure
+F,Tested,26,335.0,9719,TotalKg
+F,Untested,33,330.0,1564,TotalKg
+M,Tested,29,590.0,14193,TotalKg
+M,Untested,31,620.0,3833,TotalKg
+F,Tested,23,350.22,13103,Dots
+F,Untested,33,330.265,1564,Dots
+M,Tested,27,385.88,17370,Dots
+M,Untested,31,391.68,3833,Dots
