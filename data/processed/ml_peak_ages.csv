@@ -1,0 +1,13 @@
+model,Sex,Testing,peak_age,plateau_from,plateau_to,total_at_peak
+Linear regression,M,Tested,33,28,38,582.437539983477
+Linear regression,M,Untested,34,29,38,607.0011914623972
+Linear regression,F,Tested,31,25,36,331.4620752043177
+Linear regression,F,Untested,34,29,39,332.9654705700456
+Random forest,M,Tested,26,22,32,581.230423736958
+Random forest,M,Untested,28,23,33,603.391048964415
+Random forest,F,Tested,24,22,30,333.6552355993756
+Random forest,F,Untested,26,22,34,331.1116791519402
+Gradient boosting,M,Tested,26,22,31,584.8833984520286
+Gradient boosting,M,Untested,29,26,33,606.8097306400718
+Gradient boosting,F,Tested,26,22,29,335.2830644600701
+Gradient boosting,F,Untested,27,26,35,331.86489981862474

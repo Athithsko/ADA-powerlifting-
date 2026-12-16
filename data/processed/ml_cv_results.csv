@@ -1,0 +1,9 @@
+model,params,mean_test_score,std_test_score,cv_mae
+Random forest,"{'max_depth': 12, 'min_samples_leaf': 20}",-61.42905252327895,0.4311718540597509,61.42905252327895
+Random forest,"{'max_depth': 12, 'min_samples_leaf': 100}",-61.407038581684894,0.4253951631065162,61.407038581684894
+Random forest,"{'max_depth': 20, 'min_samples_leaf': 20}",-61.62435801012234,0.43225187639583607,61.62435801012234
+Random forest,"{'max_depth': 20, 'min_samples_leaf': 100}",-61.39406678050992,0.4331081936752927,61.39406678050992
+Gradient boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 31}",-61.29452313482451,0.4476986837242,61.29452313482451
+Gradient boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 63}",-61.477038221533974,0.4723079043553523,61.477038221533974
+Gradient boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 31}",-61.34720901945815,0.46240403812964576,61.34720901945815
+Gradient boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 63}",-61.48133182278824,0.47970401856695194,61.48133182278824
