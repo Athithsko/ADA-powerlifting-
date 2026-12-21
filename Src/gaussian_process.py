@@ -1,6 +1,6 @@
 
 
-# Gaussian: We are going to find the age of the peak with a Gaussian process
+#  We are going to find the age of the peak with a Gaussian process
 
 """
 The goal is to find the age of the peak like in Reg but without forcing the curve
@@ -8,8 +8,8 @@ to have a shape like the polynomial. The Gaussian process also gives an uncertai
 band around the curve so I can have a confidence interval for the peak age which is good.
 """
 
-# %%
-from IPython.display import display
+
+
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -236,7 +236,7 @@ for key in GROUPS:
 
 results = pd.DataFrame(results)
 
-display(results.round(2))
+print(results.round(2))
 
 
 # The gap between untested and tested
@@ -250,7 +250,7 @@ point = {
 # Same function as in Reg but with the 2000 curves instead of the bootstrap
 gaps = peak_gaps(point, peak_draws)
 
-display(gaps.round(3))
+print(gaps.round(3))
 
 
 #  Comparing the peaks of EDA, Reg and the Gaussian process
@@ -276,7 +276,7 @@ compare = (
     )
 )
 
-display(compare.round(1))
+print(compare.round(1))
 
 
 # The figure
@@ -336,7 +336,7 @@ axes[0].legend()
 fig.tight_layout()
 fig.savefig(FIGURES_DIR / "gp_age_curve.png", dpi=150)
 
-plt.show()
+
 
 
 # Saving the tables for the report

@@ -4,7 +4,7 @@
 
 # EDA: First look: the performance by age
 
-from IPython.display import display
+
 import matplotlib.pyplot as plt
 
 from tool_box import *
@@ -39,7 +39,7 @@ ax.set_title("Number of performances by age")
 fig.tight_layout()
 fig.savefig(FIGURES_DIR / "counts_by_age.png", dpi=150)
 
-plt.show()
+
 
 
 # The median curves by age, men and women, tested and untested
@@ -77,7 +77,7 @@ def plot_curve(curve, ylabel, filename):
     fig.tight_layout()
     fig.savefig(FIGURES_DIR / filename, dpi=150)
 
-    plt.show()
+    
 
 
 # Raw total (kg)
@@ -115,4 +115,4 @@ peaks = pd.concat([
 
 peaks.to_csv(PROCESSED_DIR / "peak_ages_descriptive.csv", index=False)
 
-display(peaks)
+print(peaks)

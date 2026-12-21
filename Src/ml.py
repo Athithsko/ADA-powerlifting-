@@ -1,10 +1,10 @@
 
-# ML: We are going to predict the total with 3 models and compare them
+# We are going to predict the total with 3 models and compare them
 
 # Linear regression as a baseline, then random forest and gradient boosting
 
 
-from IPython.display import display
+
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -195,7 +195,7 @@ cv_results = pd.concat([
 
 cv_results["cv_mae"] = -cv_results["mean_test_score"]
 
-display(
+print(
     cv_results[
         ["model", "params", "cv_mae", "std_test_score"]
     ].round(2)
@@ -224,7 +224,7 @@ for name, predict in models.items():
 
 scores = pd.DataFrame(scores)
 
-display(scores.round(3))
+print(scores.round(3))
 
 
 # The Peak age with each model
@@ -295,7 +295,7 @@ for name, predict in models.items():
 
 peaks = pd.DataFrame(peaks)
 
-display(peaks.round(1))
+print (peaks.round(1))
 
 
 # The Gap between untested and tested
@@ -313,7 +313,7 @@ gap_table = (
 
 print("Peak age gap, untested minus tested (years):")
 
-display(gap_table)
+print(gap_table)
 
 
 # Errors of the best model
@@ -337,9 +337,9 @@ test["age_band"] = pd.cut(
 print(f"Error analysis for the best model: {best_name}")
 
 
-# %% Errors by group, by age and by federation
+# Errors by group, by age and by federation
 
-display(
+print (
     test.groupby(
         ["Sex", "Testing"],
         observed=True,
@@ -348,7 +348,7 @@ display(
     .round(1)
 )
 
-display(
+print (
     test.groupby(
         "age_band",
         observed=True,
@@ -373,10 +373,10 @@ print(
     "(at least 300 test performances):"
 )
 
-display(fed_err.head(10).round(1))
+print (fed_err.head(10).round(1))
 
 
-# %% Robustness
+# Robustness
 
 # Some federations have tested and untested meets,
 # so I keep only the 100% tested or 100% untested ones
@@ -436,7 +436,7 @@ for sex, testing in GROUPS:
 
 robust = pd.DataFrame(robust)
 
-display(robust)
+print (robust)
 
 
 # Which variables matter the most
@@ -474,7 +474,7 @@ importance = (
     .reset_index(drop=True)
 )
 
-display(importance.round(2))
+print (importance.round(2))
 
 
 # The Figures
@@ -528,7 +528,7 @@ axes[0].legend(fontsize=7)
 fig.tight_layout()
 fig.savefig(FIGURES_DIR / "ml_age_curves.png", dpi=150)
 
-plt.show()
+
 
 
 #Mean error by age
@@ -558,7 +558,7 @@ ax.grid(alpha=0.3)
 fig.tight_layout()
 fig.savefig(FIGURES_DIR / "ml_errors_by_age.png", dpi=150)
 
-plt.show()
+
 
 
 #Importance of the variables
@@ -579,7 +579,6 @@ ax.grid(alpha=0.3, axis="x")
 fig.tight_layout()
 fig.savefig(FIGURES_DIR / "ml_permutation_importance.png", dpi=150)
 
-plt.show()
 
 
 # Saving the tables for the report

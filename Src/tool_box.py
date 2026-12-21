@@ -1,6 +1,4 @@
-
-
-# It's an initial notebook where I put some tool for helping me
+# It's a module where I put the tools that I'll use in all the scripts
 
 from pathlib import Path
 import re
@@ -9,15 +7,13 @@ import numpy as np
 import pandas as pd
 
 
-
-# Project folder on Nuvolos
-ROOT = Path("/files/Project")
+# Project folder so it will work on any computer
+ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 FIGURES_DIR = ROOT / "figures"
 
-# The OpenPowerlifting export of 31 October 2026 is stored as 20 files
-# because the raw CSV is too big for GitHub.
+# The OpenPowerlifting export of 31 October 2026 is stored as 20 files because the raw CSV is too big for GitHub.
 N_PARTS = 20
 
 # I keep only the columns that I need
@@ -36,7 +32,7 @@ DTYPES = {
 }
 
 # It's for the Texas high-school federations.
-# They have about 860,000 rows of teenagers.
+# They have only teenagers from one state.
 HIGH_SCHOOL_FEDERATIONS = {"THSPA", "THSWPA"}
 
 # It's for when the lifter has no valid total.
@@ -44,7 +40,7 @@ HIGH_SCHOOL_FEDERATIONS = {"THSPA", "THSWPA"}
 INVALID_PLACES = {"DQ", "DD", "NS"}
 
 
-# %% Functions to find and check the raw files
+# Functions to find and check the raw files
 
 def part_number(path):
     """It's extract the number of the file.
@@ -196,11 +192,8 @@ def peak_ages(curve):
 
 def peak_gaps(point, draws):
     """The gap untested minus tested for each sex, with a 95% interval.
-
     point gives the peak of each group and draws gives the peaks of the bootstrap
-    or of the Gaussian process.
-
-    prob_untested_later is the share of draws where the untested peak is later
+    or of the Gaussian process.prob_untested_later is the share of draws where the untested peak is later
     than the tested peak.
     """
 
@@ -220,9 +213,3 @@ def peak_gaps(point, draws):
         })
 
     return pd.DataFrame(rows)
-
-
-# Check the project paths
-
-print(ROOT)
-print(RAW_DIR.exists(), len(list(RAW_DIR.glob("powerlifting_part*.csv"))))

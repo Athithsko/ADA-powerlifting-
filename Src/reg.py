@@ -1,6 +1,6 @@
 
 
-# Reg: We are going to find the age of the peak with a polynomial regression
+# We are going to find the age of the peak with a polynomial regression
 
 """
 The goal is to find at what age men and women reach their best Dots, in tested and
@@ -11,7 +11,7 @@ I take the sample. Then, I choose the degree of the polynomial with cross-valida
 and finally I find the peak and I use a bootstrap for the intervals.
 """
 
-from IPython.display import display
+
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -121,7 +121,7 @@ def lifter_codes(g):
     return g["Name"].astype("category").cat.codes.to_numpy()
 
 
-# %% Choosing the degree with cross-validation
+#  Choosing the degree with cross-validation
 
 """
 A parabola is too simple and a degree too high follows the noise.
@@ -173,10 +173,10 @@ cv_table = cv.pivot_table(
     values="cv_rmse",
 )
 
-display(cv_table.round(3))
+print (cv_table.round(3))
 
 
-# %% Smallest degree with an error within 0.1% of the best one, in every group
+#  Smallest degree with an error within 0.1% of the best one, in every group
 
 best = cv.groupby(
     ["Sex", "Testing"]
@@ -194,7 +194,7 @@ DEGREE = int(
 print(f"Chosen degree: {DEGREE}")
 
 
-# %% Peak age and bootstrap
+# Peak age and bootstrap
 
 """
 I take lifters randomly, some twice, some not at all for example.
@@ -262,10 +262,10 @@ for key in GROUPS:
 
 results = pd.DataFrame(results)
 
-display(results.round(2))
+print (results.round(2))
 
 
-# %% The gap between untested and tested
+#  The gap between untested and tested
 
 # If the interval doesn't contain 0, the gap is not just chance
 point = {
@@ -275,10 +275,10 @@ point = {
 
 gaps = peak_gaps(point, boot)
 
-display(gaps.round(2))
+print (gaps.round(2))
 
 
-# %% Robustness
+#  Robustness
 
 # Checking if the peak changes a lot when I change the degree
 robust = pd.DataFrame(
@@ -298,10 +298,10 @@ robust = pd.DataFrame(
     index=pd.Index(list(DEGREES), name="degree"),
 )
 
-display(robust.round(1))
+print (robust.round(1))
 
 
-# %% The figure
+# The figure
 
 """
 The points are the mean Dots at each age.
@@ -377,10 +377,10 @@ axes[0].legend(fontsize=8)
 fig.tight_layout()
 fig.savefig(FIGURES_DIR / "regression_peak_age.png", dpi=150)
 
-plt.show()
 
 
-# %% Saving the tables for the report
+
+#Saving the tables for the report
 
 cv_table.to_csv(PROCESSED_DIR / "regression_cv.csv")
 results.to_csv(PROCESSED_DIR / "regression_peak_ages.csv", index=False)

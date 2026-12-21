@@ -1,9 +1,5 @@
-
-
-# # Main
-# It runs all the Python scripts of the project in the right order
-# and shows the main results.
-
+# Main
+# It runs all the Python scripts of the project in the right order and shows the main results.
 
 
 import subprocess
@@ -12,18 +8,13 @@ import time
 from pathlib import Path
 
 import pandas as pd
-from IPython.display import display, Image
 
 
-# the  Project paths
+# The project paths
 
-# On Nuvolos the kernel starts in /files and not in the Project folder
-BASE_DIR = Path("/files/Project/Src")
-
-if not (BASE_DIR / "check_data.py").exists():
-    BASE_DIR = Path.cwd()
-
-PROJECT_DIR = BASE_DIR.parent
+# main.py is in the project folder and the scripts are in Src
+PROJECT_DIR = Path(__file__).resolve().parent
+BASE_DIR = PROJECT_DIR / "Src"
 
 PROCESSED_DIR = PROJECT_DIR / "data" / "processed"
 FIGURES_DIR = PROJECT_DIR / "figures"
@@ -60,24 +51,17 @@ def run_py(name):
 def show_table(title, file):
     # Show one table saved by the scripts
     print("\n" + title)
-
-    display(
-        pd.read_csv(PROCESSED_DIR / file).round(2)
-    )
+    print(pd.read_csv(PROCESSED_DIR / file).round(2).to_string(index=False))
 
 
-#  Show figures
+# Show figures
 
 def show_figure(title, file):
-    # Show one figure saved by the scripts
-    print("\n" + title)
-
-    display(
-        Image(filename=str(FIGURES_DIR / file))
-    )
+    # The figures can't be shown in a terminal, so I show where they are saved
+    print(f"\n{title}: figures/{file}")
 
 
-#  Main function
+# Main function
 
 def main():
     # The main function runs every script of the project
@@ -117,7 +101,6 @@ def main():
         f"{(time.time() - start) / 60:.1f} minutes"
     )
 
-
     # Results
 
     print("\n" + "=" * 70)
@@ -125,95 +108,36 @@ def main():
     print("=" * 70)
 
     # Data
-    show_table(
-        "Rows kept at each filtering step",
-        "filter_log.csv",
-    )
+    show_table("Rows kept at each filtering step", "filter_log.csv")
+    show_figure("Number of performances by age", "counts_by_age.png")
 
-    show_figure(
-        "Number of performances by age",
-        "counts_by_age.png",
-    )
-
-
-    #  Peak age with the 3 methods
-
-    show_figure(
-        "Median Dots by age",
-        "age_curve_dots.png",
-    )
-
-    show_figure(
-        "Polynomial regression",
-        "regression_peak_age.png",
-    )
-
-    show_table(
-        "Peak age with the polynomial regression",
-        "regression_peak_ages.csv",
-    )
-
-    show_table(
-        "Gap untested minus tested, polynomial regression",
-        "regression_peak_gaps.csv",
-    )
-
-    show_figure(
-        "Gaussian process",
-        "gp_age_curve.png",
-    )
-
-    show_table(
-        "Gap untested minus tested, Gaussian process",
-        "gp_peak_gaps.csv",
-    )
-
-    show_table(
-        "Peak age with the 3 methods",
-        "peak_ages_compare.csv",
-    )
-
+    # Peak age with the 3 methods
+    show_figure("Median Dots by age", "age_curve_dots.png")
+    show_figure("Polynomial regression", "regression_peak_age.png")
+    show_table("Peak age with the polynomial regression", "regression_peak_ages.csv")
+    show_table("Gap untested minus tested, polynomial regression", "regression_peak_gaps.csv")
+    show_figure("Gaussian process", "gp_age_curve.png")
+    show_table("Gap untested minus tested, Gaussian process", "gp_peak_gaps.csv")
+    show_table("Peak age with the 3 methods", "peak_ages_compare.csv")
 
     # Machine learning
+    show_table("Scores of the 3 models on the test", "ml_test_scores.csv")
+    show_figure("Predicted total by age for each model", "ml_age_curves.png")
+    show_table("Peak age with each model", "ml_peak_ages.csv")
+    show_table("Robustness with the pure federations", "ml_robustness_pure_federations.csv")
+    show_figure("Importance of the variables", "ml_permutation_importance.png")
 
-    show_table(
-        "Scores of the 3 models on the test",
-        "ml_test_scores.csv",
-    )
-
-    show_figure(
-        "Predicted total by age for each model",
-        "ml_age_curves.png",
-    )
-
-    show_table(
-        "Peak age with each model",
-        "ml_peak_ages.csv",
-    )
-
-    show_table(
-        "Robustness with the pure federations",
-        "ml_robustness_pure_federations.csv",
-    )
-
-    show_figure(
-        "Importance of the variables",
-        "ml_permutation_importance.png",
-    )
-
-
-    #  End
+    # End
 
     print("\n" + "=" * 70)
     print("Analysis Done")
     print("=" * 70)
-
     print("All the figures are in figures/ and all the tables in data/processed/")
-
     print("=" * 70 + "\n")
 
 
 # Run the project
+
 
 if __name__ == "__main__":
     main()

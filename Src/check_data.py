@@ -4,7 +4,7 @@
 # Check the data
 
 # It will tell me if every part is here and show me how many rows there are
-#It's easier to import like this compare to notebooks 
+#It's easier to import like this compare to the scripts 
 from tool_box import *
 
 # Check the 20 parts
@@ -13,7 +13,7 @@ parts = find_raw_parts()
 print(f"{len(parts)} parts found")
 
 
-# %% Check that all files have the same columns
+# Check that all files have the same columns
 
 header = pd.read_csv(parts[0], nrows=0).columns.tolist()
 
@@ -30,7 +30,7 @@ for p in parts:
     print(f"{p.name}: {p.stat().st_size / 1e6:.0f} MB, {n:,} rows")
 
 
-# %% Total number of rows
+# Total number of rows
 
 print(f"{len(header)} columns, {total:,} rows in total")
 
