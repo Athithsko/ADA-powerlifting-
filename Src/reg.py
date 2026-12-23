@@ -1,5 +1,3 @@
-
-
 # We are going to find the age of the peak with a polynomial regression
 
 """
@@ -25,22 +23,8 @@ df = pd.read_parquet(PROCESSED_DIR / "opl_clean.parquet")
 
 #The sample
 
-"""
-I keep 16 to 65 years because after 65 there are not that many untested lifters
-and only since 2000 because before it was another era of powerlifting.
-"""
-
-AGE_MIN, AGE_MAX = 16, 65
-YEAR_MIN = 2000
-
-d = df[
-    (df["Age"] >= AGE_MIN)
-    & (df["Age"] <= AGE_MAX)
-    & (df["Year"] >= YEAR_MIN)
-]
-
-# Keeping only the columns I need and removing the rows with missing values
-d = d[["Name", "Sex", "Testing", "Age", "Year", "Dots"]].dropna().copy()
+# 16 to 65 years and since 2000, the reasons are in tool_box.py
+d = model_sample(df, ["Name", "Sex", "Testing", "Age", "Year", "Dots"])
 
 print(
     f"Regression sample: {len(d):,} performances, "
@@ -48,14 +32,7 @@ print(
 )
 
 
-# The 4 groups that I compare
-
-GROUPS = [
-    ("M", "Tested"),
-    ("M", "Untested"),
-    ("F", "Tested"),
-    ("F", "Untested"),
-]
+# The 4 groups that I compare (GROUPS is in tool_box.py)
 
 groups = {
     k: g
@@ -309,20 +286,10 @@ The line is the model with the chosen degree.
 The dotted line is the parabola to compare and the dashed line is the peak.
 """
 
-colors = {
-    "Tested": "tab:blue",
-    "Untested": "tab:orange",
-}
-
-sex_label = {
-    "M": "Men",
-    "F": "Women",
-}
-
 fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharex=True)
 
 for ax, sex in zip(axes, ["M", "F"]):
-    for testing, color in colors.items():
+    for testing, color in COLORS.items():
         g = groups[(sex, testing)]
 
         year_mean = g["Year"].mean()
@@ -367,7 +334,7 @@ for ax, sex in zip(axes, ["M", "F"]):
             linewidth=1,
         )
 
-    ax.set_title(sex_label[sex])
+    ax.set_title(SEX_LABEL[sex])
     ax.set_xlabel("Age (years)")
     ax.grid(alpha=0.3)
 

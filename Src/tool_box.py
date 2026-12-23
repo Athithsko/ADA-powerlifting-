@@ -159,6 +159,49 @@ def load_clean(csv_paths):
     return df, filter_log
 
 
+# The sample used in reg, gaussian_process and ml
+
+"""
+I keep 16 to 65 years because after 65 there are not that many untested lifters
+and only since 2000 because before it was another era of powerlifting.
+"""
+
+AGE_MIN, AGE_MAX = 16, 65
+YEAR_MIN = 2000
+
+# The 4 groups that I compare
+GROUPS = [
+    ("M", "Tested"),
+    ("M", "Untested"),
+    ("F", "Tested"),
+    ("F", "Untested"),
+]
+
+# The colours and the names of the figures
+COLORS = {
+    "Tested": "tab:blue",
+    "Untested": "tab:orange",
+}
+
+SEX_LABEL = {
+    "M": "Men",
+    "F": "Women",
+}
+
+
+def model_sample(df, columns):
+    """The performances from 16 to 65 years and since 2000,
+    with only the columns I need and no missing values.
+    """
+    d = df[
+        (df["Age"] >= AGE_MIN)
+        & (df["Age"] <= AGE_MAX)
+        & (df["Year"] >= YEAR_MIN)
+    ]
+
+    return d[columns].dropna().copy()
+
+
 # Analysis functions
 
 def age_curve(df, value="TotalKg", min_n=200, age_range=(14, 75)):

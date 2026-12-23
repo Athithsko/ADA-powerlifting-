@@ -1,8 +1,4 @@
-
-
-
-
-# EDA: First look: the performance by age
+# First look: the performance by age
 
 
 import matplotlib.pyplot as plt
@@ -44,22 +40,12 @@ fig.savefig(FIGURES_DIR / "counts_by_age.png", dpi=150)
 
 # The median curves by age, men and women, tested and untested
 
-colors = {
-    "Tested": "tab:blue",
-    "Untested": "tab:orange",
-}
-
-sex_label = {
-    "M": "Men",
-    "F": "Women",
-}
-
 
 def plot_curve(curve, ylabel, filename):
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharex=True)
 
     for ax, sex in zip(axes, ["M", "F"]):
-        for testing, color in colors.items():
+        for testing, color in COLORS.items():
             g = curve[
                 (curve["Sex"] == sex)
                 & (curve["Testing"] == testing)
@@ -67,7 +53,7 @@ def plot_curve(curve, ylabel, filename):
 
             ax.plot(g["AgeYears"], g["median"], color=color, label=testing)
 
-        ax.set_title(sex_label[sex])
+        ax.set_title(SEX_LABEL[sex])
         ax.set_xlabel("Age (years)")
         ax.grid(alpha=0.3)
 
@@ -102,11 +88,18 @@ plot_curve(
 )
 
 
+# The median Dots curve on the same sample as Reg, the Gaussian process and ML
+# (16 to 65 years, since 2000), to compare the peaks of the 3 methods
+sample = model_sample(df, ["Sex", "Testing", "AgeYears", "Dots"])
+curve_dots_sample = age_curve(sample, "Dots", age_range=(AGE_MIN, AGE_MAX))
+
+
 # Age where is the peak of the median curve (descriptive, cross-section)
 
 peaks = pd.concat([
     peak_ages(curve_total).assign(measure="TotalKg"),
     peak_ages(curve_dots).assign(measure="Dots"),
+    peak_ages(curve_dots_sample).assign(measure="Dots, 16-65 since 2000"),
 ]).rename(columns={
     "AgeYears": "peak_age",
     "median": "median_at_peak",

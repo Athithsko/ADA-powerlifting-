@@ -1,5 +1,3 @@
-
-
 #  We are going to find the age of the peak with a Gaussian process
 
 """
@@ -24,30 +22,12 @@ df = pd.read_parquet(PROCESSED_DIR / "opl_clean.parquet")
 
 # The sample same as in Reg
 
-# 16 to 65 years and since 2000, for the same reasons as in Reg
-AGE_MIN, AGE_MAX = 16, 65
-YEAR_MIN = 2000
+# 16 to 65 years and since 2000, the reasons are in tool_box.py
+d = model_sample(
+    df, ["Name", "Sex", "Testing", "Age", "AgeYears", "Year", "Dots"]
+)
 
-d = df[
-    (df["Age"] >= AGE_MIN)
-    & (df["Age"] <= AGE_MAX)
-    & (df["Year"] >= YEAR_MIN)
-]
-
-# Keeping only the columns I need and removing the rows with missing values
-d = d[
-    ["Name", "Sex", "Testing", "Age", "AgeYears", "Year", "Dots"]
-].dropna().copy()
-
-
-# The 4 groups that I compare
-
-GROUPS = [
-    ("M", "Tested"),
-    ("M", "Untested"),
-    ("F", "Tested"),
-    ("F", "Untested"),
-]
+# The 4 groups that I compare are GROUPS in tool_box.py
 
 """
 The ages where I compute the curve, every 0.1 year.
@@ -182,7 +162,7 @@ results = []
 fits = {}
 peak_draws = {}
 
-for key in GROUPS:
+for i, key in enumerate(GROUPS):
 
     # The age means of this group
     b = bins[
@@ -200,10 +180,11 @@ for key in GROUPS:
     different where there is not much. The peak of each curve gives 2000 possible peaks.
     """
 
+    # One seed per group (SEED + i) so the draws of the 4 groups are independent
     draws = gp.sample_y(
         AGE_GRID,
         n_samples=N_DRAWS,
-        random_state=SEED,
+        random_state=SEED + i,
     )
 
     peaks = ages[draws.argmax(axis=0)]
@@ -255,10 +236,10 @@ print(gaps.round(3))
 
 #  Comparing the peaks of EDA, Reg and the Gaussian process
 
-# The peaks of EDA with the Dots
+# The peaks of EDA with the Dots, on the same sample as Reg and here (16 to 65, since 2000)
 eda = (
     pd.read_csv(PROCESSED_DIR / "peak_ages_descriptive.csv")
-    .query("measure == 'Dots'")[["Sex", "Testing", "peak_age"]]
+    .query("measure == 'Dots, 16-65 since 2000'")[["Sex", "Testing", "peak_age"]]
     .rename(columns={"peak_age": "median_curve_03"})
 )
 
@@ -282,20 +263,10 @@ print(compare.round(1))
 # The figure
 
 # The points are the age means. The line is the curve and the band is the 95% interval
-colors = {
-    "Tested": "tab:blue",
-    "Untested": "tab:orange",
-}
-
-sex_label = {
-    "M": "Men",
-    "F": "Women",
-}
-
 fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharex=True)
 
 for ax, sex in zip(axes, ["M", "F"]):
-    for testing, color in colors.items():
+    for testing, color in COLORS.items():
 
         b, mean, std = fits[(sex, testing)]
 
@@ -326,7 +297,7 @@ for ax, sex in zip(axes, ["M", "F"]):
             linewidth=1,
         )
 
-    ax.set_title(sex_label[sex])
+    ax.set_title(SEX_LABEL[sex])
     ax.set_xlabel("Age (years)")
     ax.grid(alpha=0.3)
 

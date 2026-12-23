@@ -1,4 +1,3 @@
-
 # We are going to predict the total with 3 models and compare them
 
 # Linear regression as a baseline, then random forest and gradient boosting
@@ -14,6 +13,8 @@ from sklearn.ensemble import RandomForestRegressor, HistGradientBoostingRegresso
 from sklearn.model_selection import GroupShuffleSplit, GroupKFold, GridSearchCV
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.inspection import permutation_importance
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import FunctionTransformer
 
 from tool_box import *
 
@@ -28,21 +29,15 @@ SEED = 42  # same results every time
 # Samples 
 # Same ages and years as in Reg, and only 25% of the lifters
 # because the random forest is too slow
-AGE_MIN, AGE_MAX, YEAR_MIN = 16, 65, 2000
 LIFTER_SHARE = 0.25
 
-d = df[
-    (df["Age"] >= AGE_MIN)
-    & (df["Age"] <= AGE_MAX)
-    & (df["Year"] >= YEAR_MIN)
-]
-
-d = d[
+d = model_sample(
+    df,
     [
         "Name", "Sex", "Testing", "Age", "BodyweightKg",
         "Year", "TotalKg", "Federation",
-    ]
-].dropna().copy()
+    ],
+)
 
 
 # Taking a sample of lifters
@@ -233,12 +228,7 @@ print(scores.round(3))
 # and I take the mean prediction
 ages = np.arange(AGE_MIN, AGE_MAX + 1)
 
-GROUPS = [
-    ("M", "Tested"),
-    ("M", "Untested"),
-    ("F", "Tested"),
-    ("F", "Untested"),
-]
+# GROUPS (the 4 groups) is in tool_box.py
 
 
 def partial_dependence_age(predict, g, n=4000):
@@ -442,11 +432,17 @@ print (robust)
 # Which variables matter the most
 
 # I shuffle one variable and I look how much the error goes up
-best_model = (
-    gb_search.best_estimator_
-    if best_name == "Gradient boosting"
-    else rf_search.best_estimator_
-)
+# The fitted model of each name, so the importance is always computed on the best one
+# (for the linear regression, the pipeline adds the squares and interactions itself)
+fitted = {
+    "Linear regression": make_pipeline(
+        FunctionTransformer(linear_terms), LinearRegression()
+    ).fit(X_train, y_train),
+    "Random forest": rf_search.best_estimator_,
+    "Gradient boosting": gb_search.best_estimator_,
+}
+
+best_model = fitted[best_name]
 
 rows = np.random.default_rng(SEED).choice(
     len(X_test),
@@ -479,20 +475,10 @@ print (importance.round(2))
 
 # The Figures
 
-colors = {
-    "Tested": "tab:blue",
-    "Untested": "tab:orange",
-}
-
 styles = {
     "Linear regression": ":",
     "Random forest": "--",
     "Gradient boosting": "-",
-}
-
-sex_label = {
-    "M": "Men",
-    "F": "Women",
 }
 
 
@@ -501,7 +487,7 @@ sex_label = {
 fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharex=True)
 
 for ax, sex in zip(axes, ["M", "F"]):
-    for testing, color in colors.items():
+    for testing, color in COLORS.items():
         for name, ls in styles.items():
 
             c = curves[(name, sex, testing)]
@@ -518,7 +504,7 @@ for ax, sex in zip(axes, ["M", "F"]):
                 ),
             )
 
-    ax.set_title(sex_label[sex])
+    ax.set_title(SEX_LABEL[sex])
     ax.set_xlabel("Age (years)")
     ax.grid(alpha=0.3)
 
