@@ -1,5 +1,5 @@
-pandas>=2.0
-pyarrow>=14
-matplotlib>=3.7
-scikit-learn>=1.3
-jupyter
+pandas==2.3.3
+numpy==2.3.5
+pyarrow==21.0.0
+scikit-learn==1.8.0
+matplotlib==3.10.8
