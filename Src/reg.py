@@ -1,3 +1,4 @@
+# Written with Claude (Anthropic). I asked for the polynomial regression, the cross-validation and the bootstrap
 # We are going to find the age of the peak with a polynomial regression
 
 """
@@ -278,6 +279,53 @@ robust = pd.DataFrame(
 print (robust.round(1))
 
 
+# Checking the rows that are there twice
+
+"""
+A lifter who enters two divisions at the same meet, Open and Masters for example,
+has two rows with the same total. So I fit the model again without these repeated
+rows, to check that they don't change the peaks.
+"""
+
+# Two rows are the same performance when all these columns are the same
+same = [
+    "Name", "Sex", "Testing", "Date", "Federation",
+    "MeetCountry", "TotalKg", "BodyweightKg",
+]
+
+repeated = df.duplicated(same)
+
+print(f"Repeated rows: {repeated.sum():,} ({repeated.mean():.1%} of the clean data)")
+
+# The same sample as before but each performance is there only once
+once = model_sample(
+    df[~repeated],
+    ["Name", "Sex", "Testing", "Age", "Year", "Dots"],
+)
+
+no_repeats = []
+
+for key in GROUPS:
+    g = once[(once["Sex"] == key[0]) & (once["Testing"] == key[1])]
+
+    beta = fit(
+        design(g["Age"], g["Year"], DEGREE),
+        g["Dots"].to_numpy(float),
+    )
+
+    no_repeats.append({
+        "Sex": key[0],
+        "Testing": key[1],
+        "peak_all_rows": point[key],
+        "peak_no_repeats": peak_age(beta, DEGREE),
+        "n_no_repeats": len(g),
+    })
+
+no_repeats = pd.DataFrame(no_repeats)
+
+print (no_repeats.round(1))
+
+
 # The figure
 
 """
@@ -353,5 +401,6 @@ cv_table.to_csv(PROCESSED_DIR / "regression_cv.csv")
 results.to_csv(PROCESSED_DIR / "regression_peak_ages.csv", index=False)
 gaps.to_csv(PROCESSED_DIR / "regression_peak_gaps.csv", index=False)
 robust.to_csv(PROCESSED_DIR / "regression_peak_by_degree.csv")
+no_repeats.to_csv(PROCESSED_DIR / "regression_no_repeats.csv", index=False)
 
 print("Saved to", PROCESSED_DIR)
