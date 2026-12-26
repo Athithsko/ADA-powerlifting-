@@ -1,4 +1,5 @@
-# Main
+# Written with the help of Claude (Anthropic). 
+
 # It runs all the Python scripts of the project in the right order and shows the main results.
 
 

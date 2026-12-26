@@ -1,3 +1,4 @@
+# Written with the help of Claude (Anthropic). 
 # We are going to predict the total with 3 models and compare them
 
 # Linear regression as a baseline, then random forest and gradient boosting

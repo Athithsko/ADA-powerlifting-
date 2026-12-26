@@ -1,3 +1,4 @@
+# Written with the help of  Claude (Anthropic). 
 
 
 
@@ -34,3 +35,6 @@ for p in parts:
 
 print(f"{len(header)} columns, {total:,} rows in total")
 
+
+# The full export has 42 columns and 4,059,940 rows
+assert len(header) == 42 and total == 4_059_940

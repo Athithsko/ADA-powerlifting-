@@ -1,11 +1,12 @@
+# Written with the help of Claude (Anthropic). 
 
 
 # Clean: Filter the raw data and save the clean dataset
 
 """
 The goal is to go from the 4,059,940 raw performances to the ones that can answer the
-question, and save them for the next notebooks/scripts. The filtering is done by load_clean and
-_apply_filters in Tool_Box.
+question, and save them for the next scripts. The filtering is done by load_clean and
+_apply_filters in tool_box.py.
 
 This script calls them, checks the results and show it. And finally I save them.
 
@@ -69,9 +70,9 @@ print("Bodyweight below 30 kg:", (df["BodyweightKg"] < 30).sum())
 print("Date range:", df["Date"].min().date(), "to", df["Date"].max().date())
 
 
-#  Save for the next notebook/scripts
+#  Save for the next scripts
 
-# It would be useful for the next notebook or .py
+# It would be useful for the next scripts
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
 df.to_parquet(PROCESSED_DIR / "opl_clean.parquet", index=False)

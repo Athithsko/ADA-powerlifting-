@@ -1,3 +1,4 @@
+# Written with the help of Claude (Anthropic).
 # It's a module where I put the tools that I'll use in all the scripts
 
 from pathlib import Path

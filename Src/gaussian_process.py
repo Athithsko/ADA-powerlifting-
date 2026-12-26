@@ -1,3 +1,5 @@
+# Written with the help of Claude (Anthropic). 
+# The model and the type of kernel come from the scikit-learn example of lecture 10 of the course for the function fit_gp
 #  We are going to find the age of the peak with a Gaussian process
 
 """

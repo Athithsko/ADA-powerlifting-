@@ -1,3 +1,4 @@
+# Written with the help of  Claude (Anthropic). 
 # First look: the performance by age
 
 
@@ -109,3 +110,39 @@ peaks = pd.concat([
 peaks.to_csv(PROCESSED_DIR / "peak_ages_descriptive.csv", index=False)
 
 print(peaks)
+
+# Facts on the data that I use in the report (same sample as the models)
+
+facts = model_sample(
+    df,
+    [
+        "Sex", "Testing", "Age", "AgeYears", "BodyweightKg",
+        "TotalKg", "Federation", "MeetCountry",
+    ],
+).astype({"BodyweightKg": float, "TotalKg": float})
+
+print("Median bodyweight (kg) by age")
+print(
+    facts[facts["AgeYears"].isin([20, 25, 30, 35, 40])]
+    .groupby(["AgeYears", "Sex"], observed=True)["BodyweightKg"]
+    .median().unstack().round(1)
+)
+
+print("Mean bodyweight (kg) by group")
+print(
+    facts.groupby(["Sex", "Testing"], observed=True)["BodyweightKg"]
+    .mean().unstack().round(1)
+)
+
+print("Standard deviation of the total (kg) by age")
+age_band = pd.cut(facts["Age"], [15, 20, 25, 30, 35, 40, 50, 65])
+print(facts.groupby(age_band, observed=True)["TotalKg"].std().round(1))
+
+by_federation = pd.crosstab(facts["Federation"], facts["Testing"])
+both = by_federation[(by_federation > 0).all(axis=1)]
+print(f"{len(both)} federations have tested and untested results, for example")
+print(both.loc[["USPA", "WRPF", "APF"]])
+
+print("Share of the performances in the USA")
+in_usa = facts["MeetCountry"].astype("string").eq("USA").astype(float)
+print(in_usa.groupby(facts["Testing"], observed=True).mean().round(2))

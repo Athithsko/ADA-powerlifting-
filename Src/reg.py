@@ -1,4 +1,4 @@
-# Written with Claude (Anthropic). I asked for the polynomial regression, the cross-validation and the bootstrap
+# Written with the help of Claude (Anthropic). 
 # We are going to find the age of the peak with a polynomial regression
 
 """
