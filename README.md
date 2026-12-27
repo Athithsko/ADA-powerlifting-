@@ -51,7 +51,7 @@ Each script in `Src/` can also be run alone (for example `python Src/reg.py`), a
 ADA-powerlifting-/
 ├── main.py                    # Entry point
 ├── README.md                  # This file
-├── paper.pdf                  # Research paper
+├── report_ada.pdf                  # Research paper
 ├── requirements.txt           # Pip dependencies
 ├── Src/
 │   ├── tool_box.py            # Shared functions
